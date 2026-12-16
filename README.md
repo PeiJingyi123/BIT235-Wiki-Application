@@ -86,8 +86,9 @@ Admin access is enforced by `AdminAuthInterceptor`, which checks the
 
 ## Tests
 
-Run `mvn test`. Four JUnit tests are included (password hashing, login
-validation, article creation with category relationship, and input validation).
+Run `mvn test`. Five JUnit tests are included (password hashing, login
+validation, article creation with category relationship, admin registration,
+and input validation).
 
 ## Before submitting
 
