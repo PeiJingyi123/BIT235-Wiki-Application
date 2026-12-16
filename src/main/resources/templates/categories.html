@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Categories - BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <section class="hero">
+        <span class="eyebrow">Explore by Topic</span>
+        <h1>Categories</h1>
+        <p>Choose a category to see all of its articles.</p>
+    </section>
+
+    <div class="article-grid" th:if="${categories != null and !categories.isEmpty()}">
+        <div class="card article-card" th:each="cat : ${categories}">
+            <h3><a th:href="@{/categories/{id}(id=${cat.id})}" th:text="${cat.name}">Category</a></h3>
+            <p th:text="${cat.description}">Description</p>
+            <p class="meta"><span th:text="${counts[cat.id]}">0</span> article(s)</p>
+        </div>
+    </div>
+    <p th:if="${categories == null or categories.isEmpty()}">No categories yet.</p>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

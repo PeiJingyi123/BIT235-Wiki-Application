@@ -1,0 +1,12 @@
+# Maven build output - do NOT submit this folder
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE / VS Code settings
+.vscode/
+*.class
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

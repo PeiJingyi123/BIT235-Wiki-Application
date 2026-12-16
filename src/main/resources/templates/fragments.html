@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <title>Fragments</title>
+</head>
+<body>
+
+<header th:fragment="header">
+    <div class="site-header-inner">
+        <a class="brand" th:href="@{/}">
+            <img th:src="@{/images/logo.png}" alt="MP Wiki logo" class="brand-logo"></img>
+            <span>MP Wiki</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/articles}">Articles</a>
+            <a th:href="@{/categories}">Categories</a>
+
+            <a th:if="${session != null and session.loggedInAdmin != null}" th:href="@{/admin}">Admin</a>
+            <a th:if="${session != null and session.loggedInAdmin != null}" th:href="@{/admin/users}">Users</a>
+            <a th:if="${session != null and session.loggedInAdmin != null}" th:href="@{/admin/register}">Add Admin</a>
+
+            <a th:if="${session != null and session.loggedInAdmin != null}"
+               th:href="@{/admin/logout}" class="logout-link"
+               th:text="'Log out (' + ${session.loggedInAdmin} + ')'">Log out</a>
+
+            <a th:if="${session != null and session.loggedInUser != null and session.loggedInAdmin == null}"
+               th:href="@{/logout}" class="logout-link"
+               th:text="'Log out (' + ${session.loggedInUser} + ')'">Log out</a>
+
+            <a th:unless="${session != null and (session.loggedInAdmin != null or session.loggedInUser != null)}"
+               th:href="@{/login}" class="login-link">Login</a>
+            <a th:unless="${session != null and (session.loggedInAdmin != null or session.loggedInUser != null)}"
+               th:href="@{/register}" class="login-link">Register</a>
+        </nav>
+    </div>
+</header>
+
+<footer th:fragment="footer">
+    <p>&copy; 2026 BIT235 Wiki &nbsp;|&nbsp; Web Master: <strong>Pei Jingyi</strong>
+       &nbsp;|&nbsp; Object Oriented Programming</p>
+</footer>
+
+</body>
+</html>

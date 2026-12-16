@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Admin Welcome - BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <section class="hero">
+        <span class="eyebrow">A Place to Learn and Share</span>
+        <h1>Welcome to MP Wiki, Admin</h1>
+        <p>Explore practical guides, ideas, and notes from the community.</p>
+        <a class="btn primary" th:href="@{/admin}">Browse all articles</a>
+    </section>
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">Fresh from the community</span>
+            <h2>Recent articles</h2>
+        </div>
+        <a class="read-more" th:href="@{/articles}">View all articles &rarr;</a>
+    </div>
+    <div class="article-grid">
+        <article class="card article-card" th:each="article : ${recentArticles}">
+            <span class="badge" th:text="${article.category.name}">Category</span>
+            <h3 th:text="${article.title}">Article title</h3>
+            <p th:text="${article.getPreview(120)}">Preview</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
+        </article>
+    </div>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

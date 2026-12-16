@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Admin Console - BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <div class="admin-heading">
+        <div>
+            <h1>Admin Console</h1>
+            <p class="muted">Manage wiki articles and categories. Only logged-in admins can see this page.</p>
+        </div>
+        <div class="admin-actions">
+            <a class="btn primary" th:href="@{/admin/articles/new}">+ New Article</a>
+            <a class="btn secondary" th:href="@{/admin/categories}">Manage Categories</a>
+        </div>
+    </div>
+
+    <div th:if="${notice}" class="alert success" th:text="${notice}">Saved.</div>
+
+    <h2>All articles</h2>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Posted</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="article : ${articles}">
+            <td th:text="${article.id}">1</td>
+            <td>
+                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Title</a>
+            </td>
+            <td th:text="${article.category.name}">Category</td>
+            <td th:text="${article.createdAt}">date</td>
+            <td class="actions">
+                <a class="btn small" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
+                <a class="btn small danger" th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+            </td>
+        </tr>
+        <tr th:if="${articles == null or articles.isEmpty()}">
+            <td colspan="5">No articles found.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

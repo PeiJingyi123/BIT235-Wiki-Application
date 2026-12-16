@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Manage Accounts - BIT235 Wiki Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <div class="card hero" style="margin-bottom:20px;">
+        <h1>Manage accounts</h1>
+        <p>View registered users and administrator accounts, add a new admin, or remove an account.</p>
+        <div class="admin-actions">
+            <a class="btn secondary" th:href="@{/admin}">Back to Admin</a>
+            <a class="btn primary" th:href="@{/admin/register}">+ Add Admin</a>
+        </div>
+    </div>
+
+    <div th:if="${param.created}" class="alert success">Admin account created successfully.</div>
+    <div th:if="${param.deleted}" class="alert success">Admin account deleted successfully.</div>
+
+    <h2>Administrators</h2>
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="admin : ${admins}">
+            <td th:text="${admin.id}">1</td>
+            <td th:text="${admin.username}">admin</td>
+            <td><span class="badge">Admin</span></td>
+            <td class="actions">
+                <a class="btn small danger" th:href="@{/admin/users/{id}/delete(id=${admin.id})}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Registered users</h2>
+    <p class="muted">Regular users sign up through the public registration page and can read the wiki.</p>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Confirm Article - BIT235 Wiki Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container narrow">
+    <h1>Confirm changes</h1>
+    <p class="muted">Step 2 of 2: please check the details before saving.</p>
+
+    <div class="card preview-card">
+        <h2 th:text="${title}">Title</h2>
+        <p class="meta">Category: <span th:text="${categoryName}">Category</span></p>
+        <p class="confirm-content" th:text="${content}">Content</p>
+    </div>
+
+    <form th:action="${id != null} ? @{/admin/articles/{id}/update(id=${id})} : @{/admin/articles/save}"
+          method="post" class="form-buttons">
+        <input type="hidden" name="title" th:value="${title}"></input>
+        <input type="hidden" name="content" th:value="${content}"></input>
+        <input type="hidden" name="categoryId" th:value="${categoryId}"></input>
+        <button type="submit" class="btn primary">Yes, Save Article</button>
+        <a class="btn secondary" th:href="@{/admin}">No, Cancel</a>
+    </form>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

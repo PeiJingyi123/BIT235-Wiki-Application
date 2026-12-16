@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Manage Categories - BIT235 Wiki Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <div class="admin-heading">
+        <div>
+            <h1>Manage Categories</h1>
+            <p class="muted">Create and remove article categories.</p>
+        </div>
+        <a class="btn primary" th:href="@{/admin/categories/new}">+ New Category</a>
+    </div>
+
+    <div th:if="${param.created}" class="alert success">Category created successfully.</div>
+    <div th:if="${param.deleted}" class="alert success">Category deleted successfully.</div>
+    <div th:if="${param.error}" class="alert error">A category with articles cannot be deleted. Move or delete its articles first.</div>
+
+    <table class="data-table">
+        <thead>
+        <tr><th>ID</th><th>Name</th><th>Description</th><th>Articles</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="cat : ${categories}">
+            <td th:text="${cat.id}">1</td>
+            <td><a th:href="@{/categories/{id}(id=${cat.id})}" th:text="${cat.name}">Name</a></td>
+            <td th:text="${cat.description}">Description</td>
+            <td th:text="${counts[cat.id]}">0</td>
+            <td class="actions">
+                <a class="btn small danger" th:href="@{/admin/categories/{id}/delete(id=${cat.id})}">Delete</a>
+            </td>
+        </tr>
+        <tr th:if="${categories == null or categories.isEmpty()}"><td colspan="5">No categories found.</td></tr>
+        </tbody>
+    </table>
+
+    <p><a th:href="@{/admin}">&larr; Back to Admin Console</a></p>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Delete Category - BIT235 Wiki Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container narrow">
+    <h1>Delete category?</h1>
+    <div class="card preview-card">
+        <h2 th:text="${category.name}">Name</h2>
+        <p th:text="${category.description}">Description</p>
+        <p class="meta">Articles in this category: <strong th:text="${articleCount}">0</strong></p>
+    </div>
+
+    <div th:if="${articleCount > 0}" class="alert error">
+        This category still has articles. Delete or move them before deleting the category.
+    </div>
+    <p th:unless="${articleCount > 0}" class="warning">This action cannot be undone.</p>
+
+    <form th:action="@{/admin/categories/{id}/delete(id=${category.id})}" method="post" class="form-buttons">
+        <button type="submit" class="btn danger" th:disabled="${articleCount > 0}">Yes, Delete Category</button>
+        <a class="btn secondary" th:href="@{/admin/categories}">No, Keep It</a>
+    </form>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

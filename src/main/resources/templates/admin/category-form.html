@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Create New Category - BIT235 Wiki Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container narrow">
+    <a class="back-link" th:href="@{/admin}">&larr; Back to Admin</a>
+
+    <section class="hero">
+        <span class="eyebrow">ADMIN CONSOLE</span>
+        <h1>Create new category</h1>
+    </section>
+
+    <div th:if="${formError}" class="alert error" th:text="${formError}">Error</div>
+
+    <form th:action="@{/admin/categories/save}" method="post" id="categoryForm" class="card form-card">
+        <label for="name">Category name</label>
+        <input type="text" id="name" name="name" required minlength="2" maxlength="80"
+               th:value="${category != null} ? ${category.name} : ''" placeholder="e.g. Business"></input>
+
+        <p class="js-error" id="categoryJsError" role="alert"></p>
+
+        <div class="form-buttons">
+            <a class="btn secondary" th:href="@{/admin/categories}">Cancel</a>
+            <button type="submit" class="btn primary">Create category</button>
+        </div>
+    </form>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

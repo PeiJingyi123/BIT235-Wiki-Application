@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Confirm Category - BIT235 Wiki Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container narrow">
+    <h1>Confirm category</h1>
+    <p class="muted">Step 2 of 2: check the details before saving.</p>
+
+    <div class="card preview-card">
+        <h2 th:text="${name}">Name</h2>
+        <p th:text="${description}">Description</p>
+    </div>
+
+    <form th:action="@{/admin/categories/save}" method="post" class="form-buttons">
+        <input type="hidden" name="name" th:value="${name}"></input>
+        <input type="hidden" name="description" th:value="${description}"></input>
+        <button type="submit" class="btn primary">Yes, Save Category</button>
+        <a class="btn secondary" th:href="@{/admin/categories}">No, Cancel</a>
+    </form>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

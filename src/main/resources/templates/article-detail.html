@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title th:text="${article.title} + ' - BIT235 Wiki'">Article - BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container narrow">
+    <article class="card article-full">
+
+        <p class="meta">Category:
+            <a class="badge badge-link" th:href="@{/articles(categoryId=${article.category.id})}"
+               th:text="${article.category.name}">Category</a>
+            &nbsp;|&nbsp; Posted <span th:text="${article.createdAt}">date</span>
+        </p>
+        <h1 th:text="${article.title}">Article title</h1>
+
+        <div class="article-body" th:text="${article.content}">Article body</div>
+    </article>
+
+    <p><a th:href="@{/articles}">&larr; Back to all articles</a></p>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Sign up - BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container narrow">
+    <div class="card form-card auth-card">
+        <img th:src="@{/images/logo.png}" alt="BIT235 Wiki logo" class="auth-logo"></img>
+        <h1>Sign up</h1>
+        <p class="muted">Create a free account to join the wiki community.</p>
+
+        <div th:if="${registerError}" class="alert error" th:text="${registerError}">Error</div>
+
+        <form th:action="@{/register}" method="post" id="registerForm" class="form-card">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required minlength="3" maxlength="50"
+                   th:value="${username}" placeholder="Choose a username" autocomplete="username"></input>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required minlength="4" maxlength="100"
+                   placeholder="At least 4 characters" autocomplete="new-password"></input>
+
+            <label for="confirmPassword">Confirm password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required minlength="4" maxlength="100"
+                   placeholder="Repeat your password" autocomplete="new-password"></input>
+
+            <p class="js-error" id="registerJsError" role="alert"></p>
+
+            <button type="submit" class="btn primary">Create account</button>
+        </form>
+
+        <p class="muted small">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+    </div>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

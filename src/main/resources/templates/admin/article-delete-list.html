@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Delete Articles - BIT235 Wiki Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <a class="back-link" th:href="@{/admin}">&larr; Back to Admin</a>
+
+    <section class="hero">
+        <span class="eyebrow">ADMIN CONSOLE</span>
+        <h1>Delete articles</h1>
+        <p>Remove articles that are no longer needed. This action cannot be undone.</p>
+    </section>
+
+    <div class="card delete-list">
+        <div class="delete-row" th:each="article : ${articles}">
+            <div class="delete-row-main">
+                <span class="badge" th:text="${article.category.name}">Category</span>
+                <h3 th:text="${article.title}">Title</h3>
+                <p th:text="${article.getPreview(140)}">Preview</p>
+            </div>
+            <a class="btn small danger" th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+        </div>
+        <div th:if="${articles == null or articles.isEmpty()}">
+            <p class="muted">No articles found.</p>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

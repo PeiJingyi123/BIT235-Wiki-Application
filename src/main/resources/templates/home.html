@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Home - BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">The Knowledge Library</span>
+        <h1 th:with="name=${session != null and session.loggedInUser != null} ? ${session.loggedInUser} : (${session != null and session.loggedInAdmin != null} ? ${session.loggedInAdmin} : null)"
+            th:text="${name != null} ? 'Welcome to MP Wiki, ' + ${name} : 'Welcome to the BIT235 Wiki'">Welcome to the BIT235 Wiki</h1>
+        <p>A small knowledge base about Java, Spring Boot, web development and databases.
+           Browse the articles below, or explore the categories in the navigation bar.</p>
+    </section>
+
+    <h2>Recent articles</h2>
+    <p class="muted">Latest content added to the wiki (first 140 characters shown).</p>
+
+    <div class="article-grid" th:if="${recentArticles != null and !recentArticles.isEmpty()}">
+        <article class="card article-card" th:each="article : ${recentArticles}">
+            <span class="badge" th:text="${article.category.name}">Category</span>
+            <h3 th:text="${article.title}">Article title</h3>
+            <p th:text="${article.getPreview(140)}">Preview text...</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
+        </article>
+    </div>
+    <p th:if="${recentArticles == null or recentArticles.isEmpty()}">No articles yet.</p>
+
+    <section class="category-section">
+        <h2>Categories</h2>
+        <div class="badge-row">
+            <a class="badge badge-link" th:each="cat : ${categories}"
+               th:href="@{/articles(categoryId=${cat.id})}" th:text="${cat.name}">Category</a>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

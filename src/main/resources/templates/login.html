@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>User Login - BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container narrow">
+    <div class="card form-card auth-card">
+        <img th:src="@{/images/logo.png}" alt="BIT235 Wiki logo" class="auth-logo"></img>
+        <h1>User Login</h1>
+
+        <div th:if="${loginError}" class="alert error" th:text="${loginError}">Error</div>
+        <div th:if="${loginNotice}" class="alert success" th:text="${loginNotice}">Notice</div>
+        <div th:if="${param.loggedOut}" class="alert info">You have been logged out.</div>
+
+        <form th:action="@{/login}" method="post" id="loginForm" class="form-card">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username"
+                   th:value="${username}" required minlength="1" maxlength="50"
+                   placeholder="Enter username" autocomplete="username"></input>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   required minlength="1" maxlength="100"
+                   placeholder="Enter password" autocomplete="current-password"></input>
+
+            <label class="remember"><input type="checkbox" name="remember"></input> Remember information password</label>
+
+            <p class="js-error" id="loginJsError" role="alert"></p>
+            <button type="submit" class="btn primary">Sign in</button>
+        </form>
+
+        <p class="muted small">New to BIT235 Wiki? <a th:href="@{/register}">Create an account</a></p>
+    </div>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Articles - BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <section class="hero">
+        <span class="eyebrow">The Knowledge Library</span>
+        <h1>All articles</h1>
+        <p>Browse articles and follow a category to explore related topics.</p>
+    </section>
+
+    <div class="filter-bar">
+        <a class="chip" th:href="@{/articles}" th:classappend="${selectedCategory == null} ? ' active'">All articles</a>
+        <a class="chip" th:each="cat : ${categories}" th:href="@{/articles(categoryId=${cat.id})}"
+           th:text="${cat.name}" th:classappend="${selectedCategory != null and selectedCategory.id == cat.id} ? ' active'">Category</a>
+    </div>
+
+    <h2 th:if="${selectedCategory != null}">
+        Showing category: <span th:text="${selectedCategory.name}">Category</span>
+    </h2>
+
+    <div th:if="${articles != null and !articles.isEmpty()}" class="article-list">
+        <article class="card list-card" th:each="article : ${articles}">
+            <h3><a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Title</a></h3>
+            <p class="meta">Category:
+                <a th:href="@{/articles(categoryId=${article.category.id})}"
+                   th:text="${article.category.name}">Category</a>
+                &nbsp;|&nbsp; Posted <span th:text="${article.createdAt}">date</span>
+            </p>
+            <p th:text="${article.getPreview(140)}">Preview</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
+        </article>
+    </div>
+    <p th:if="${articles == null or articles.isEmpty()}" class="card">No articles in this view.</p>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

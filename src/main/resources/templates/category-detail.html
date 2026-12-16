@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title th:text="'Articles in ' + ${category.name} + ' - BIT235 Wiki'">Category - BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <section class="hero">
+        <span class="eyebrow">The Knowledge Library</span>
+        <h1 th:text="'Articles in ' + ${category.name}">Articles in Category</h1>
+        <p th:text="${category.description}">Description</p>
+    </section>
+
+    <section class="card search-card">
+        <h2>Find something to learn</h2>
+        <p class="muted">Search article titles, content, and categories.</p>
+        <form class="search-form" method="get" th:action="@{/categories/{id}(id=${category.id})}">
+            <input type="text" name="q" th:value="${q}" placeholder="Try a topic or keyword"></input>
+            <button type="submit" class="btn primary">Search</button>
+        </form>
+    </section>
+
+    <div class="filter-bar">
+        <a class="chip" th:href="@{/articles}">All</a>
+        <a class="chip" th:each="cat : ${categories}"
+           th:href="@{/categories/{id}(id=${cat.id})}"
+           th:text="${cat.name}"
+           th:classappend="${cat.id == category.id} ? ' active'">Category</a>
+    </div>
+
+    <div th:if="${articles != null and !articles.isEmpty()}" class="article-list">
+        <article class="card list-card" th:each="article : ${articles}">
+            <span class="badge" th:text="${article.category.name}">Category</span>
+            <h3><a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Title</a></h3>
+            <p th:text="${article.getPreview(160)}">Preview</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read article &rarr;</a>
+        </article>
+    </div>
+    <p th:if="${articles == null or articles.isEmpty()}" class="card">No articles found.</p>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

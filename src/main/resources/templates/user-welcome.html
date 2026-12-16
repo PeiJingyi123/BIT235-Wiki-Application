@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Welcome - BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container">
+    <section class="hero">
+        <span class="eyebrow">The Knowledge Library</span>
+        <h1 th:text="'Welcome to BIT235 Wiki, ' + ${displayName}">Welcome to BIT235 Wiki</h1>
+        <p>You are signed in as a member. Read, explore and learn from the articles below.</p>
+        <a class="btn primary" th:href="@{/articles}">Browse articles</a>
+    </section>
+
+    <h2>Recent articles</h2>
+    <div class="article-grid" th:if="${recentArticles != null and !recentArticles.isEmpty()}">
+        <article class="card article-card" th:each="article : ${recentArticles}">
+            <span class="badge" th:text="${article.category.name}">Category</span>
+            <h3 th:text="${article.title}">Article title</h3>
+            <p th:text="${article.getPreview(140)}">Preview text...</p>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &rarr;</a>
+        </article>
+    </div>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

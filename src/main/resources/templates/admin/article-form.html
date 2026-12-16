@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Article Form - BIT235 Wiki Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"></link>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container narrow">
+    <h1 th:text="${article != null and article.id != null} ? 'Edit Article' : 'Create Article'">Create Article</h1>
+    <p class="muted">Step 1 of 2: fill in the form, then confirm on the next page.</p>
+
+    <div th:if="${formError}" class="alert error" th:text="${formError}">Error</div>
+
+    <form th:action="${article != null and article.id != null} ? @{/admin/articles/{id}/edit(id=${article.id})} : @{/admin/articles/new}"
+          method="post" id="articleForm" class="card form-card">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" required minlength="3" maxlength="150"
+               th:value="${article != null} ? ${article.title} : ''" placeholder="Article title"></input>
+
+        <label for="categoryId">Category</label>
+        <select id="categoryId" name="categoryId" required>
+            <option value="">-- Choose a category --</option>
+            <option th:each="cat : ${categories}" th:value="${cat.id}"
+                    th:text="${cat.name}"
+                    th:selected="${article != null and article.category != null and article.category.id == cat.id}">Category</option>
+        </select>
+
+        <label for="content">Content</label>
+        <textarea id="content" name="content" rows="10" required minlength="10"
+                  placeholder="Write the article content here...">[[${article != null} ? ${article.content} : '']]</textarea>
+
+        <p class="js-error" id="articleJsError" role="alert"></p>
+
+        <div class="form-buttons">
+            <button type="submit" class="btn primary">Continue to Confirm</button>
+            <a class="btn secondary" th:href="@{/admin}">Cancel</a>
+        </div>
+    </form>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>
